@@ -41,6 +41,7 @@ export const useTrackingStore = defineStore('tracking', {
       const data = await response.json()
       return data
     },
+    
 
     //set actions
     async setLocalisation(pseudo, lat, long) {
