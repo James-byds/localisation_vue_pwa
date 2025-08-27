@@ -48,7 +48,6 @@ const displayLocalisations = () => {
     .getLocalisations()
     //add markers
     .then(() => {
-      console.log('all localisations', trackingStore.allLocalisations)
       trackingStore.allLocalisations.forEach((marker) => {
         console.log('ajout marker', marker)
         L.marker([marker.lat, marker.long, marker.pseudo])
@@ -70,11 +69,18 @@ const getPosition = () => {
       (position) => {
         console.log('current position', position)
         const { latitude, longitude } = position.coords
-        console.log('latitude', latitude)
-        console.log('longitude', longitude)
-
+        const data = {
+          data: {
+            pseudo: props.pseudo,
+            lat: latitude,
+            long: longitude,
+          },
+        }
+        if (trackingStore.currentUser) {
+          data.data._id = trackingStore.currentUser
+        }
         //sends data to api
-        trackingStore.setLocalisation(props.pseudo, latitude, longitude)
+        trackingStore.setLocalisation(data)
         //display
         displayLocalisations()
       },

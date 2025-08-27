@@ -20,17 +20,37 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         icons: [
-          
+          {
+            src: 'icons/favicon-256x256.png',
+            sizes: '256x256',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+          {
+            src: 'icons/favicon-16x16.png',
+            sizes: '16x16',
+            type: 'image/png',
+          },
+          {
+            src: 'icons/favicon-32x32.png',
+            sizes: '32x32',
+            type: 'image/png',
+          },
+          {
+            src: 'icons/favicon-96x96.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
         ],
       },
       devOptions: {
-        enabled: true // active pwa devtools 
+        enabled: true, // active pwa devtools
       },
     }),
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
 })
