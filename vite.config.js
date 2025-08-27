@@ -22,12 +22,12 @@ export default defineConfig({
         icons: [
           
         ],
-      }
+      },
+      devOptions: {
+        enabled: true // active pwa devtools 
+      },
     }),
   ],
-  devOptions: {
-    enabled: true // active pwa devtools 
-  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
