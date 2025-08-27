@@ -16,61 +16,69 @@ onMounted(() => {
   }).addTo(map)
 
   //fetch api data
-  trackingStore
-    .getLocalisations()
-    //add markers
-    .then(() => {
-      trackingStore.allLocalisations.forEach((marker) => {
-        console.log('ajout element', marker)
-        console.log('marker isolé', marker)
-        console.log('le pseudo est', marker.pseudo)
-        L.marker([marker.lat, marker.long, marker.pseudo])
-          .addTo(map)
-          .bindPopup('Le pseudo est ' + marker.pseudo)
-          .openPopup()
+  const displayLocalisations = () => {
+    //resets markers on map
+    map.eachLayer((layer) => {
+      if (layer instanceof L.Marker) {
+        map.removeLayer(layer)
+      }
+    })
+    //fetch
+    trackingStore
+      .getLocalisations()
+      //add markers
+      .then(() => {
+        trackingStore.allLocalisations.forEach((marker) => {
+          console.log('ajout element', marker)
+          console.log('marker isolé', marker)
+          console.log('le pseudo est', marker.pseudo)
+          L.marker([marker.lat, marker.long, marker.pseudo])
+            .addTo(map)
+            .bindPopup('Le pseudo est ' + marker.pseudo)
+            .openPopup()
+        })
       })
-    })
-    .catch((error) => {
-      console.log(error)
-    })
+      .catch((error) => {
+        console.log(error)
+      })
+  }
 
   //function tp get current position
   const getPosition = () => {
     console.log('getPosition')
     if ('geolocation' in navigator) {
+      //sets new marker
       navigator.geolocation.getCurrentPosition(
         (position) => {
           console.log('current position', position)
           const { latitude, longitude } = position.coords
           console.log('latitude', latitude)
           console.log('longitude', longitude)
-          L.marker([latitude, longitude])
-            .addTo(map)
-            .bindPopup('A pretty CSS3 popup.<br> Easily customizable.')
-            .openPopup()
+
+          //sends data to api
+          trackingStore.setLocalisation('Navigateur-san', latitude, longitude)
+          //display
+          displayLocalisations()
         },
         (error) => {
           console.log(error)
         },
         {
           enableHighAccuracy: true, //default false
-          timeout: 5000, //wait 5 seconds before timing out
         },
       )
     } else {
       console.log('Geolocation is not supported by this browser.')
     }
   }
-
-  getPosition()
+  //call the function every 5 seconds
+  if ('geolocation' in navigator) {
+    //setInterval(displayLocalisations, 5000)
+    getPosition()
+  } else {
+    console.log('Geolocation is not supported by this browser.')
+  }
 })
-
-/*for (const marker of markers) {
-  L.marker([marker.lat, marker.lng])
-    .addTo(map)
-    .bindPopup('A pretty CSS3 popup.<br> Easily customizable.')
-    .openPopup()
-}*/
 </script>
 
 <template>
@@ -80,6 +88,7 @@ onMounted(() => {
 <style scoped>
 #map {
   width: 100%;
-  height: 400px;
+  height: 800px;
+  max-height: 75vh;
 }
 </style>
