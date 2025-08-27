@@ -6,21 +6,10 @@ const token = null //will be setup if needed
 
 export const useTrackingStore = defineStore('tracking', {
   state: () => ({
-    localisations: [
-      {
-        pseudo: 'test',
-        lat: 0,
-        long: 0,
-      },
-      {
-        pseudo: 'new',
-        lat: 0,
-        long: 0,
-      },
-    ],
+    localisations: [],
   }),
   getters: {
-    localisations: (state) => state.localisations,
+    allLocalisations: (state) => state.localisations,
   },
   actions: {
     //get actions
@@ -29,11 +18,17 @@ export const useTrackingStore = defineStore('tracking', {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + token,
+          //Authorization: 'Bearer ' + token,
         },
       })
-      const data = await response.json()
-      this.localisations = data
+        .then((response) => response.json())
+        .then((data) => {
+          //if fetched, store data in store
+          console.log('modified localisations', data)
+          this.localisations = data
+          console.log('localisations', this.localisations)
+        })
+        .catch((error) => console.error(error))
     },
     async getOneUser(id) {
       const response = await fetch(urlAPI + 'item/users/' + id, {
