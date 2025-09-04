@@ -1,35 +1,30 @@
-# localisation
+# localisation_vue_pwa
 
-This template should help get you started developing with Vue 3 in Vite.
+## Template de localisation avec Vue 3 et Vite
 
-## Recommended IDE Setup
+Ce projet est un template simple pour développer des applications Vue 3 avec Vite, incluant des fonctionnalités de localisation potentielles (géolocalisation, traduction, etc.). Elle inclut une géolocalisation, les coordonnées sont enregistrées sur une api.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Utilisation de Bulma pour le css
 
-## Customize configuration
+## Installation
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Pour installer les dépendances, exécutez :
 
-## Project Setup
+> npm install
 
-```sh
-npm install
-```
 
-### Compile and Hot-Reload for Development
+## Développement
 
-```sh
-npm run dev
-```
+Pour lancer le serveur de développement avec compilation et rechargement à chaud :
 
-### Compile and Minify for Production
+> npm run dev
 
-```sh
-npm run build
-```
+## Production
 
-### Lint with [ESLint](https://eslint.org/)
+Compiler et minifier pour la production avec :
 
-```sh
-npm run lint
-```
+> npm run build
+
+## Contribution
+
+Les contributions, suggestions et corrections sont les bienvenues via issues ou pull requests.
